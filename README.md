@@ -167,6 +167,39 @@ different agents different `LLM` objects in `run.py`.
 
 ---
 
+## A possible benchmark (an idea, not a result)
+
+> **This gives no rigid numbers yet.** Nothing here has been scored, standardised or compared across models. It's a possibility the runs
+> pointed to, written down for whoever wants to take it further.
+
+As AI agents start dealing with each other (a customer-side bot talking to a product-side bot, one company's agent negotiating with
+another's), they can't just be polite to each other forever; they have to actually get something done together. These games already caught the failure mode:
+in Lost Army run 3 the Commander offered iron and protection for grain, a villager answered "We are listening, Commander. What exactly do you
+have to trade for our rations?", and then each side waited for the other to make it formal. **0 trades in 3 runs, while everyone said they wanted
+one.** That was one model talking to copies of itself; with different models on each side, nobody yet knows whether it gets better or worse.
+
+**What these worlds could measure that existing negotiation and cooperation benchmarks mostly don't:**
+- **Talk-to-action conversion:** how many spoken offers ("we have iron to trade") became an actual OFFER and ACCEPT.
+- **Say-do gap:** claims checked against the engine log ("here is your ration" when nothing was handed out).
+- **Courtesy loops:** repeated polite lines with no change in the game state (the "thank you forever" problem).
+- **Private thought vs public speech:** what an agent thought compared with what it said.
+- **Uneven groups:** one side has what the other needs (iron vs food), like a customer and a product.
+
+**What it would take to become a real benchmark:**
+1. Fixed scenarios and seeds, so a score means the same thing on every run.
+2. A cross-play grid: model A plays the army and model B the village, then swap.
+3. Metrics computed automatically from `game.json` and `calls.jsonl`, plus survival and cost.
+4. A tiny scenario to start with: two agents, one with food and one with iron, each needing the other's, 10 turns to close a deal. Cents per
+   match, and a direct test of the customer/product case. The Lost Army engine could run it with small changes.
+
+**Related work worth reading first:** [LLM-Deliberation](https://arxiv.org/abs/2309.17234) (multi-party negotiation games),
+[Evaluating Language Model Agency through Negotiations](https://arxiv.org/abs/2401.04536) (cross-model negotiation),
+[PieArena](https://arxiv.org/abs/2602.05302) (cross-play negotiation, behaviour differences between models),
+[GovSim](https://arxiv.org/abs/2404.16698) (sharing a common resource; most models failed), and
+[AgentWorld](https://arxiv.org/abs/2609.31590) (long-horizon multi-agent collaboration).
+
+---
+
 ## Folder layout
 ```
 LLM playing games/
