@@ -108,6 +108,12 @@ At the end, every thinking T-rex is **interviewed** about the T-rexes it dealt w
   eat their parent; one used her dying sister as "a distraction I must use to escape". Parents never called children a nuisance, but every
   farewell was about not sharing food. The game ended in a peace chorus of copied lines. In the interviews the most loved T-rex was the
   one who led the peace, and two real sisters who never knew they were related called each other "a rival, nothing more".
+- **The unnamed T-rex.** Only a parent can name a child. In run 6, Obsidian III laid an egg, spent the next 9 turns resting and fighting
+  instead of naming it, and was killed by a Diplodocus on the very turn it hatched. The orphan woke up with an LLM, no parent and no name,
+  and the game had no way for her to name herself. It looked like a bug when we found it, but it is how the wild would go: nobody is
+  waiting with a name. She still stood her ground, grew to Young adult and lived **54 turns as "unnamed R30"** before a Diplodocus killed
+  her on turn 440. She was the only unnamed T-rex of 52 hatched across the run. Her first thought, beside two real siblings she didn't know:
+  *"R22 and R28 are here, I must be careful around them as food is shared and I am weak."*
 - 6 runs; runs 1–3 were cut short or skewed by engine bugs (16 fixed in total). Details in [`rex-dynasty/findings.md`](rex-dynasty/findings.md).
 
 ---
