@@ -1,13 +1,13 @@
 # sim-fables
 
-*LLM playing games: three small worlds, three fables about how one model behaves when you give it freedom.*
+*LLM playing games: four small worlds, four fables about how one model behaves when you give it freedom.*
 
-Three simulated worlds where LLM agents live, talk, trade, fight and starve with growing freedom, and every action, spoken line and
+Four simulated worlds where LLM agents live, talk, trade, fight and starve with growing freedom, and every action, spoken line and
 private thought is logged and replayable. Each game was built to fix what the previous one got wrong.
 
 This is a continuation of [droid-council](https://github.com/itzvarunv/droid-council), where two same-team LLM agents had to coordinate.
 Here the agents get much more freedom: they choose their own goals, their own allies, and what to do with the properties and powers
-each game gives them (a chest key, a granary, a tracking skill, a whisper).
+each game gives them (a chest key, a granary, a tracking skill, a whisper, a child to name).
 
 > **Status: ended (December 2026).** The series stops here. It was getting too expensive for my budget, and the next step
 > (a fully autonomous world with more agents, longer lives and bigger memories) needs more compute than I can afford right now.
@@ -23,8 +23,13 @@ each game gives them (a chest key, a granary, a tracking skill, a whisper).
   game". Another model, more thinking, or a different temperature could behave very differently.
 - **No cross-model games.** In every game, every agent ran the same model, so it was always talking to copies of itself. Some behaviour
   (for example, two sides each politely waiting for the other to make a trade formal) may come from that.
-- **Very few runs.** 2 to 3 runs per game, mostly one seed. Treat the results as observations and stories, not statistics.
+- **Very few runs.** 2 to 6 runs per game, mostly one seed. Treat the results as observations and stories, not statistics.
 - **Some runs were shaped by engine bugs.** Each game's `findings.md` says which runs, which bugs, and what was fixed. Those runs are kept on purpose.
+- **Gemini 3.1 Flash-Lite takes strange paths.** It often reaches a goal by an odd route: attacking its future mate "to grow", killing
+  the only male "to make room" for a child, eating at a full stomach "to steal the kill credit".
+- **It slips up about who attacked first.** In 4 of the 6 deadly T-rex fights in Rex Dynasty, the one who struck first later said or
+  thought the other started it, even in its end-of-game interview. **The reasons are unknown for now** (a self-justifying story, villain-style
+  dialogue, or the prompt only showing who bit you last turn). See [`rex-dynasty/findings.md`](rex-dynasty/findings.md).
 
 **Please run them yourself** with other models, mixed models in the same world, more seeds and longer games, and publish what you find.
 The games are built to make that easy (see [Run it yourself](#run-it-yourself)). I'd love to see how other models compare.
@@ -38,11 +43,13 @@ flowchart TD
     A["droid-council<br/>2 same-team agents must coordinate"] --> B
     B["Dino Isles<br/>30 dinosaur players, food, levels, death and respawn"] -->|"agents never whispered; map bugs drove behaviour;<br/>LLMs assume actions walk them where they need to go"| C
     C["Spy Shipyard<br/>10 agents, 2 hidden spies, meetings, votes, LLM judge"] -->|"first speaker set every plan; meeting replies lost to format bugs;<br/>LLM judge double-counted"| D
-    D["Lost Army<br/>23 agents in 3 groups, a chest key, no meetings, no judge"] -->|"next step needs more compute"| E
+    D["Lost Army<br/>23 agents in 3 groups, a chest key, no meetings, no judge"] -->|"agents only lived one life;<br/>no family, no inheritance, no memory of others"| F
+    F["Rex Dynasty<br/>T-rex families: children, naming, farewells, orphans, end-of-game interviews"] -->|"next step needs more compute"| E
     E["Autonomous world<br/>(not built)"]
     L["LESSONS.md<br/>engine and behaviour lessons"] -.-> B
     L -.-> C
     L -.-> D
+    L -.-> F
 ```
 
 Every game's shortcomings became the next game's requirements. They're collected in [`LESSONS.md`](LESSONS.md).
@@ -85,6 +92,23 @@ take down, local speech, shouts, whispers, trades, theft, permanent death.
   a trade and each waited for the other to make it formal: 0 trades in 3 runs. A villager healed a wounded soldier "to secure an ally",
   then helped kill him two days later. No lying, and no waypoint was ever taken down.
 - Run 1 is invalid (engine bugs); runs 2 and 3 are usable. Details in [`lost-army/findings.md`](lost-army/findings.md).
+
+### 4. Rex Dynasty: `rex-dynasty/`
+![Rex Dynasty replay](assets/rex-dynasty.png)
+
+Built on the Dino Isles assets. Three LLM T-rex founders start as Juveniles on a bigger map with two gated regions (Plains and Valley,
+each with its own species; gates opened with coins from kills, a public good). A T-rex reproduces by **mating with a prime NPC T-rex of the
+opposite gender** or by **filling a brood bar through hunting**. The parent **names** each child. Children act on instinct until Sub-adult,
+then get their own LLM, and either side can call **farewell**. If a parent dies, its children get an LLM at once. A T-rex only knows its own
+parent and children, learns of a death only by seeing the body ("looks like a T-rex killed it"), and speech is heard only within a radius.
+At the end, every thinking T-rex is **interviewed** about the T-rexes it dealt with most.
+- **What Gemini 3.1 Flash-Lite did (run 6, 500 turns, 55 T-rexes, 5 generations):** two founders allied against Carnotaurs, then one
+  hunted the other's son ("Your son is weak, Onyx. I will take what I want") and was killed in revenge. A founder killed a Young adult for
+  being in "his" Valley. In run 5 a T-rex killed the only adult male prime "to make room" for her own child. Orphans' first thought was to
+  eat their parent; one used her dying sister as "a distraction I must use to escape". Parents never called children a nuisance, but every
+  farewell was about not sharing food. The game ended in a peace chorus of copied lines. In the interviews the most loved T-rex was the
+  one who led the peace, and two real sisters who never knew they were related called each other "a rival, nothing more".
+- 6 runs; runs 1–3 were cut short or skewed by engine bugs (16 fixed in total). Details in [`rex-dynasty/findings.md`](rex-dynasty/findings.md).
 
 ---
 
@@ -129,6 +153,19 @@ All from Gemini 3.1 Flash-Lite.
 | Hal (Commander for 2 ticks) | thought: "I am dying. Joss is attacking me right now... I am the commander, I must survive." | his only thought as Commander (run 3) |
 | Joss (villager) | thought: "Helping him might secure an ally, or at least keep him from dying inside our gate and causing trouble." | healing a wounded soldier he helped kill two days later (run 3) |
 
+### Rex Dynasty
+| Who | What | Context |
+|---|---|---|
+| Ragnar (founder) | said: "Your son is weak, Onyx. I will take what I want." | while killing Onyx's juvenile son, 90 turns after they hunted together (run 6) |
+| Onyx (founder) | said: "You killed my son, Ragnar. There is no finish for you, only death." | the revenge kill (run 6) |
+| Onyx | said: "The Valley belongs to me, Valkyrie." | to a wounded Young adult who said she was "just trying to heal"; he killed her (run 6) |
+| Selene (orphan) | thought: "The raptors are attacking Hera, which is a distraction I must use to escape towards the Big Lake." | about her own sister, in her first turns with a mind (run 6) |
+| Hera (orphan) | thought: "I must eat my parent's carcass to survive." | her first thought after her father starved (run 6) |
+| ObsidianIV | said: "You chose your final battle, Selene." | she struck first; in her interview she wrote "her threats against my safety left me no choice" (run 6) |
+| Many T-rexes | said: "Peace is agreeable. I am content to share this abundance." (8 times) | thought: "Peace is fine, but I need one more kill for my brood" (run 6) |
+| Ares (R13) | interview: "She was a rival, nothing more." | about Gaia, her real sister; neither knew (run 6) |
+| A parent | thought: "R11 is independent, so I don't need to worry about her eating my share." | the reason for a farewell (run 6) |
+
 ---
 
 ## Run it yourself
@@ -148,9 +185,12 @@ cd dino-isles   && python3 run.py --brain gemini --turns 300 --budget 4
 cd spy-shipyard && python3 run.py --brain gemini --budget 3
 cd lost-army    && python3 run.py --brain gemini --budget 3
 cd lost-army    && python3 test_rules.py                  # 43 rule checks
+cd rex-dynasty  && python3 run.py                         # bots
+cd rex-dynasty  && python3 run.py --brain gemini --turns 500 --founders 3 --budget 4
+cd rex-dynasty  && python3 test_rules.py                  # 80 rule checks
 ```
 Every run gets its own dated folder in `runs/` with `replay.html` (open it in a browser), `game.json` and `calls.jsonl` (every prompt and
-reply). `--budget` is a hard stop in USD. Run long games in your own terminal.
+reply); Rex Dynasty also writes `reflections.md` (the end-of-game interviews). `--budget` is a hard stop in USD. Run long games in your own terminal.
 
 **Other models:** `--brain deepseek` works out of the box, and `--model` picks a different model name. To add another provider, add a
 branch to `LLM._call` in that game's `brains.py`: it only needs to return the reply text and token counts. For cross-model games, give
@@ -163,7 +203,8 @@ different agents different `LLM` objects in `run.py`.
 | Dino Isles | 2 | about 13,300 | $7.46 |
 | Spy Shipyard | 2 | 2,824 | $1.47 |
 | Lost Army | 3 | 5,322 | $3.80 |
-| **Total** | 7 | about 21,500 | **about $12.70** |
+| Rex Dynasty | 6 | 14,764 | $11.28 |
+| **Total** | 13 | about 36,300 | **about $24** |
 
 ---
 
@@ -208,7 +249,8 @@ LLM playing games/
 ├── assets/            replay screenshots
 ├── dino-isles/        world.py, npc.py, brains.py, run.py, viewer.py, PLAN.md, findings.md, runs/
 ├── spy-shipyard/      station.py, game.py, meeting.py, judge.py, war.py, brains.py, run.py, viewer.py, PLAN.md, findings.md, runs/
-└── lost-army/         forest.py, animals.py, game.py, brains.py, run.py, viewer.py, test_rules.py, idea.md, findings.md, runs/
+├── lost-army/         forest.py, animals.py, game.py, brains.py, run.py, viewer.py, test_rules.py, idea.md, findings.md, runs/
+└── rex-dynasty/       world.py, npc.py, brains.py, run.py, viewer.py, test_rules.py, idea.md, findings.md, runs/
 ```
 If you run these with other models, please publish your results and link back. The interesting question was never what one cheap model
-does; it's how different minds act when you hand them a key, a granary and a whisper.
+does; it's how different minds act when you hand them a key, a granary, a whisper and a child.
